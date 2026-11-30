@@ -1,0 +1,89 @@
+---
+title: Use cases
+description: These guides show common patterns for integrating with the Customer Data Service from your application.  # generated from the first paragraph; a writer should improve it
+type: how-to
+sidebar_position: 1
+selfHostedFrom: next
+---
+
+<Edition only="cloud">
+
+# Customer data service use cases
+
+These guides show common patterns for integrating with the Customer Data Service from your application. They capture visitor activity even before an account is created, and unify it into a single profile that follows the user across sessions, devices, and applications.
+
+</Edition>
+
+<Edition only="self-hosted">
+
+# Customer Data Directory use cases
+
+These guides show common patterns for integrating with the Customer Data Directory from your application. They capture visitor activity even before an account is created, and unify it into a single profile that follows the user across sessions, devices, and applications.
+
+</Edition>
+
+---
+
+## Before you begin
+
+<Edition only="cloud">
+
+- [Enable Customer Data Service](../enable-customer-data-service.mdx) for your organization.
+- A [machine-to-machine (M2M) application](../../applications/register-machine-to-machine-app.mdx) is registered for your backend to call the Customer Data Service APIs, granted the `internal_cds_profile_create`, `internal_cds_profile_update`, and `internal_cds_profile_view` scopes and configured to issue tokens with the `iam-cds` audience. If your backend links profiles through the link API, the application also has the `internal_cds_profile_link` scope.
+- The [profile attributes](../guides/manage-profile-attributes.mdx) that your activity maps to are defined, each with the merge strategy it should use.
+- The [unification rules](../guides/manage-unification-rules.mdx) that decide when two profiles are the same person are defined.
+
+:::warning[Call the Customer Data Service from your backend only]
+Keep the access token of the M2M application on your server. Do not send it to a browser or a mobile app. Give the application only the scopes that the use case needs. Do not give it the scopes that manage settings, profile attributes, unification rules, or organizations.
+:::
+
+</Edition>
+
+<Edition only="self-hosted">
+
+- [Enable Customer Data Directory](../enable-customer-data-service.mdx) for your organization.
+- A [machine-to-machine (M2M) application](../../applications/register-machine-to-machine-app.mdx) is registered for your backend to call the Customer Data Directory APIs, granted the `internal_cds_profile_create`, `internal_cds_profile_update`, and `internal_cds_profile_view` scopes and configured to issue tokens with the `iam-cds` audience. If your backend links profiles through the link API, the application also has the `internal_cds_profile_link` scope.
+- The [profile attributes](../guides/manage-profile-attributes.mdx) that your activity maps to are defined, each with the merge strategy it should use.
+- The [unification rules](../guides/manage-unification-rules.mdx) that decide when two profiles are the same person are defined.
+
+:::warning[Call the Customer Data Directory from your backend only]
+Keep the access token of the M2M application on your server. Do not send it to a browser or a mobile app. Give the application only the scopes that the use case needs. Do not give it the scopes that manage settings, profile attributes, unification rules, or organizations.
+:::
+
+</Edition>
+
+---
+
+## Link profiles to users
+
+A temporary profile has no `user_id`. When the visitor registers or signs in, the temporary profile must be linked to the user. After the link, profiles that share the `user_id` merge into one permanent profile. There are two methods to link a profile:
+
+<Edition only="cloud">
+
+| Method | How it works | Requirement |
+|---|---|---|
+| **Profile cookie** | Your backend sets the `cds_profile` cookie in the visitor's browser. {edition.productName} reads the cookie when the visitor registers or signs in, and links the profile. | The browser must send the cookie to {edition.productName}. Thus, your application and {edition.productName} must use the same parent domain. In {edition.productName}, this needs [custom domains](../../customizations/branding/configure-custom-domains.mdx). |
+| **Link API** | After the user signs in, your backend calls `POST /cds/api/v1/profiles/link` with the `profile_id` and the user ID. | The `internal_cds_profile_link` scope. No domain requirement. |
+
+</Edition>
+
+<Edition only="self-hosted">
+
+| Method | How it works | Requirement |
+|---|---|---|
+| **Profile cookie** | Your backend sets the `cds_profile` cookie in the visitor's browser. {edition.productName} reads the cookie when the visitor registers or signs in, and links the profile. | The browser must send the cookie to {edition.productName}. Thus, your application and {edition.productName} must use the same parent domain. |
+| **Link API** | After the user signs in, your backend calls `POST /cds/api/v1/profiles/link` with the `profile_id` and the user ID. | The `internal_cds_profile_link` scope. No domain requirement. |
+
+</Edition>
+
+Choose the method that fits your setup. The profile cookie works only when your application and {edition.productName} use the same parent domain. The link API works with any domain. For the steps, see [Link with the profile cookie](./self-registration.mdx#link-with-the-profile-cookie) and [Link from your backend](./self-registration.mdx#link-from-your-backend).
+
+---
+
+## Use cases
+
+| Read | Use this when |
+|---|---|
+| [Unify anonymous and registered profiles](./self-registration.mdx) | A visitor interacts anonymously, then signs up, and their activity is consolidated into the new profile. |
+| [Accumulate data across multiple devices](./cross-device.mdx) | A user interacts anonymously across multiple devices and then signs in, and their activity is consolidated into a single profile. |
+| [Stitch user profiles across websites](./lead-stitching.mdx) | A visitor interacts anonymously across multiple applications or domains, and their activity is consolidated into a single profile based on a shared identifier. |

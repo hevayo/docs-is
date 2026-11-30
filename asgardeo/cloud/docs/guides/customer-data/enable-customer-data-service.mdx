@@ -1,0 +1,77 @@
+---
+title: Enable Customer Data Service
+description: The Customer Data Service is disabled by default.  # generated from the first paragraph; a writer should improve it
+type: how-to
+sidebar_position: 2
+selfHostedFrom: next
+---
+
+<Edition only="cloud">
+
+# Enable customer data service
+
+The Customer Data Service is disabled by default. Enable it for your organization from the **Customer Data** page in the console.
+
+</Edition>
+
+<Edition only="self-hosted">
+
+# Enable Customer Data Directory
+
+The Customer Data Directory is disabled by default. Enable it for your organization from the **Customer Data** page in the console.
+
+</Edition>
+
+<Edition only="self-hosted">
+
+:::note[Before you begin]
+The Customer Data Directory has to be deployed and connected to {edition.productName}.
+:::
+
+Enabling the Customer Data Directory for an organization also creates an application named **Customer Data Service** in it, through which the service calls {edition.productName} for that organization. The application cannot be edited or deleted.
+
+</Edition>
+
+<Edition only="cloud">
+
+## Enable customer data service
+
+</Edition>
+
+<Edition only="self-hosted">
+
+## Enable Customer Data Directory
+
+</Edition>
+
+1. On the console, go to **Customer Data** in the left navigation pane.
+2. Turn on the **Enable Customer Data Service** toggle.
+
+Once enabled, the page shows the profiles collected for your organization, along with the **Profile Attributes** and **Unification Rules** configurations.
+
+<img src={require("../../../assets/img/guides/customer-data/enable-cds-toggle.png").default} alt="Enable Customer Data Service" width="auto" style={{display: "block", margin: "0"}} />
+
+<Edition only="cloud">
+
+## Disable customer data service
+
+</Edition>
+
+<Edition only="self-hosted">
+
+## Disable Customer Data Directory
+
+</Edition>
+
+To turn the feature off again,
+
+1. On the console, go to **Customer Data** in the left navigation pane.
+2. Turn off the **Enable Customer Data Service** toggle.
+
+Existing profile, attribute, and unification rule data is preserved while the feature is disabled.
+
+## Next steps
+
+- Learn what a [Profile](./concepts/profiles.mdx) is and how anonymous activity gets attached to a user.
+- Review the [Profile attributes](./concepts/profile-attributes.mdx) defined for your organization.
+- Configure [Unification rules](./concepts/unification-rules.mdx) that decide when two profiles should be merged.
